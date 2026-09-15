@@ -1,0 +1,435 @@
+<!DOCTYPE html><html><head>
+    <meta charset="utf-8">
+    <title>Orange Report</title>
+
+    <style>
+    html, body, table {
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        font-size: 13px;
+        margin:0px;
+        padding:0;
+        border:0 none;
+    }
+
+    h1, h2 , h3, h4, h5 {
+       padding: 1px;
+       font-size:100%;
+    }
+
+    h1 {
+        color: white;
+        background-color: black;
+        padding: 4px;
+        margin-top: 12px;
+        margin-bottom: 6px;
+    }
+
+    h2 {
+        border-bottom: 1px solid black;
+        padding-left: 2px;
+    }
+
+    ul, table, p {
+        padding: 10px;
+    }
+
+    table {
+        margin-left: -6px;
+    }
+
+    span.timestamp {
+        position: absolute;
+        right: 40px;
+        color:#ddd;
+    }
+
+    div.selected, div.normal {
+        margin: 5px;
+    }
+
+    div.selected {
+        background: #ddd;
+    }
+    @media print{
+        div.selected {
+            background: inherit;
+        }
+        ::-webkit-input-placeholder {
+            color: transparent;
+        }
+    }
+
+    div.content {
+        margin-left: 15px;
+    }
+
+    th, td {
+        text-align: left;
+        padding: 2px 6px 2px 6px;
+    }
+
+    th {
+        font-weight: bold;
+    }
+
+    @media screen {
+        td, th {
+            white-space: nowrap;
+        }
+    }
+
+    .caption {
+        text-align: center;
+        font-size: 90%;
+    }
+
+    img {
+        display: block;
+        margin: auto;
+        max-height: 20cm;
+    }
+
+    span.legend-square {
+        width: 1em;
+        height: 1em;
+        margin-right: 6px;
+        display: inline-block;
+    }
+
+    span.legend-item {
+        margin-right: 24px;
+    }
+
+    textarea {
+        border: 1px solid silver;
+        font-style: italic;
+        width: 100%;
+        height: 4em;
+    }
+
+    .textwrapper {
+        padding: 15px;
+    }
+
+    div.normal textarea:invalid {
+        display: none;
+    }
+
+    div.selected textarea {
+        display: block;
+    }
+
+    @media print{
+        section.section, img {
+            page-break-inside: avoid;
+        }
+    }
+    </style>
+    <script>
+    function scrollToId(id) {
+        var sel_el = document.getElementById(id);
+        if (sel_el != undefined) {
+            sel_el.scrollIntoView();
+            return true;
+        }
+        return false;
+    };
+
+    function setSelectedId(id) {
+        var sel_el = document.getElementsByClassName('selected')[0];
+        if (sel_el != undefined && sel_el.id != id) {
+           sel_el.className = 'normal';
+        }
+        sel_el = document.getElementById(id);
+        if (sel_el != undefined) {
+            sel_el.className = 'selected';
+            return true;
+        }
+        return false;
+    };
+    </script>
+
+</head><body onload="(function (id) {     setSelectedId(id); scrollToId(id); }(&quot;2014301566688&quot;));">
+
+ 
+
+<div id="2014301566688" class="selected" onclick="pybridge._select_item(this.id)"><section class="section"><h1>Rank <span class="timestamp">Wed Sep 09 26, 14:13:08</span></h1><div class="content">
+<h2>Input</h2><ul><b>Features:</b> DGS_status_D1, DGS_status_D2, DGS_need_D1, DGS_known_D1, DGS_used_D1, DGS_need_D2, DGS_known_D2, DGS_used_D2, VerticalLoad_D1, VerticalLoadRight_D1, VerticalLoad_D2, VerticalLoadRight_D2, DGS-Frequency_D1, DGS-Frequency_D2, SqueezeTime_D1, SqueezeTime_D2, TampingDepth_D2, TampingDepth_D1, Qvw_D1, Qvw_D2, ZAsymetrie_D1, RTwist, Rs_D1, Rs_D2, PerRs, AuditZved_D1, AuditZved_D2, Rz_D1, Rz_D2, PerRz, DriftZ_D2, DriftS_D2, DriftZ_D1, DriftS_D1, Speed_D1, Speed_D2, Cant_D1, Cant_D2, Gauge_D1, Gauge_D2, Twist_D1, Twist_D2, FrontOffset_D1, FrontOffset_D2, IF_score (total: 45 features)<br><b>Meta attributes:</b> IF_flag, UpravenyPosun_D1, UpravenyPosun_D2, Pos_m, stan [km]_G1, stan [km]_G2, stan [km]_G3<br><b>Target:</b> Y_OK<br></ul><h2>Ranks</h2><table>
+<tbody><tr><th></th><th style="color:black; background:transparent; text-align:left; vertical-align:middle;"></th>
+<th style="color:black; background:transparent; text-align:left; vertical-align:middle;">#</th>
+<th style="color:black; background:transparent; text-align:left; vertical-align:middle;">Info. gain</th>
+<th style="color:black; background:transparent; text-align:left; vertical-align:middle;">Gini</th>
+<th style="color:black; background:transparent; text-align:left; vertical-align:middle;">ReliefF</th>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">1</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Rz_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.152</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.079</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.009</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">2</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Rz_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.150</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.087</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.022</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">3</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> ZAsymetrie_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.130</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.082</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.088</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">4</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Rs_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.113</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.071</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.035</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">5</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Cant_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.104</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.066</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.102</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">6</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Cant_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.104</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.066</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.093</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">7</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> PerRz</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.095</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.059</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.009</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">8</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DriftS_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.080</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.049</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.076</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">9</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> FrontOffset_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.080</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.052</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.079</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">10</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> AuditZved_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.064</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.039</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.101</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">11</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DriftZ_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.062</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.037</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.053</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">12</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Rs_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.051</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.032</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.054</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">13</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Twist_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.044</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.027</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.058</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">14</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Gauge_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.042</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.027</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.044</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">15</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS_status_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.041</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.024</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.032</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">16</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Twist_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.037</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.023</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.043</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">17</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS_need_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.029</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.017</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.064</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">18</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Speed_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.028</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.018</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.003</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">19</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> IF_score</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.023</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.015</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.050</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">20</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Qvw_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.023</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.014</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.034</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">21</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> RTwist</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.023</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.014</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.027</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">22</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> TampingDepth_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.021</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.014</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.024</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">23</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Gauge_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.021</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.013</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.044</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">24</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DriftS_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.017</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.011</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.067</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">25</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> PerRs</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.016</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.010</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.047</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">26</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS_used_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.014</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.008</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">27</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Speed_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.011</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.007</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.010</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">28</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DriftZ_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.010</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.006</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.134</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">29</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> TampingDepth_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.010</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.006</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.020</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">30</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> VerticalLoad_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.009</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.005</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">-0.000</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">31</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> SqueezeTime_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.008</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.005</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.012</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">32</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> AuditZved_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.007</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.005</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.063</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">33</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS-Frequency_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.007</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.005</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.010</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">34</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> VerticalLoadRight_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.004</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.003</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.001</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">35</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> SqueezeTime_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.003</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.002</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.015</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">36</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> FrontOffset_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.003</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.002</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.073</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">37</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> VerticalLoadRight_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.001</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">-0.029</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">38</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS_status_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.001</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.020</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">39</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS_need_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.001</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.020</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">40</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS_known_D1</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">41</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS_known_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">42</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS_used_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">43</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> VerticalLoad_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">44</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> DGS-Frequency_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+</tr><tr><th style="color:black; background:transparent; text-align:left; vertical-align:middle;">45</th>
+<td style="color:black; background:transparent; text-align:left; vertical-align:middle;"><img style="display: inline; vertical-align: middle" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABZklEQVQ4jbWUvS+DURTGf/e2iKSGGgkNrYg/oBVWU01NY7dIJZZaDIIYGjFYGDUWO4mBGoRRQmzC1I9Xkxp1eIem6HsM/YiP0rfN69nuPbm/+zw5OQcclvp8uGPIb+GOKMRj57GFmAo5CZHP/gDe4tsAvaaRLgu0TUMW8KZQiSC5rQaw5uwBpMcm6IsUlC1kYpKnnK5+445opKsTGIBAtwsdhVo0hXjaiNnUZAXpawCbqT+VIyhXDE5/r8wRaHpf1Z+uSmkYWJ9ry+rfMc8uKIZ3CMScAnJKevES7/4B/c4AgeQCmfMZ/Cl70W119mV2hWJ46ddGtA2EIwp7MHC4Sq8zQCgtx3kmhn93zBkg3FOYT0I8hrcV0EJMAWnJvN4ms5drVrEUyoTacrhleBT0I9Dpcnh9h/EpDEMDhMhnBZVQqLKuriRbEhAFZYXenMIwGg7rusE34kJH64Pe2pkyK8hxHfYv+gCwFWrgYd0i7gAAAABJRU5ErkJggg==" width="16" height="16"> Qvw_D2</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;"></td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+<td style="color:black; background:transparent; text-align:right; vertical-align:middle;">0.000</td>
+</tr></tbody></table></div></section>
+
+<div class="textwrapper"><textarea placeholder="Write a comment..." oninput="this.innerHTML = this.value;pybridge._add_comment(this.parentNode.parentNode.id, this.value);"></textarea></div></div></body></html>
