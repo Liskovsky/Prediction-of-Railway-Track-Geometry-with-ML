@@ -37,7 +37,7 @@ These are unweighted means over four test tracks. RF V2 reduces false positives 
 | `priprava_dat_v2_pro_Orange.py` | Rebuild V2 features |
 | `Experiment_D/` | Selected historical aggregate outputs; local private input location |
 | `Finalni_srovnani/` | Authoritative comparison, archived metrics, features, protocol and plots |
-| `scripty/`, `DP_Liskovsky_Predikce_orange.ows` (existing repository) | Historical V1 preprocessing and Orange workflow |
+| `scripty_V1/`, `DP_Liskovsky_Predikce_orange.ows` (existing repository) | Historical V1 preprocessing and Orange workflow |
 
 ## Reproduction
 
