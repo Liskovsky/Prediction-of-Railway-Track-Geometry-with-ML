@@ -1,0 +1,29 @@
+# Local Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.env
+# Local data and serialized models (do not publish without permission)
+*.tab
+*.xlsx
+*.xls
+*.xlsm
+*.pkcls
+*.pickle
+*.pkl
+*.joblib
+*.drp
+*.geo
+*.GEO
+*.DRP
+/Experiment_D/E_segmenty.csv
+/Experiment_D/F_rezidua_kontrola_segmentu.csv
+/Experiment_D/G_kontrola_znamek_a_odezvy_segmenty.csv
+/Experiment_D/V2_export/*_audit.csv
+**/predikce_segmentu.csv
+/Finalni_srovnani/grafy/*.png
+/reprodukce/
+# Existing tracked files are NOT removed by gitignore.

@@ -1,0 +1,5 @@
+# Preserve the original experiment I byte-for-byte (SHA-256 in the protocol).
+/experiment_I_nahrada_rezidui_LOCO.py -text
+# Preserve archived input/output file bytes across platforms.
+/Experiment_D/** -text
+/Finalni_srovnani/vystupy/** -text

@@ -1,0 +1,7 @@
+V2: Fyzikalni priznakova reprezentace, nikoliv zmena limitu zavady.
+Geodeticka zmena=G_pred-G_po; E=zaznam stroje-geodeticka zmena.
+Erel=100*E/abs(zaznamu) jen pri abs(zaznamu)>=3 mm, jinak chybi (?)
+Zustatkova odchylka po D2: abs(G3) v mm.
+Puvodnich sest rezidui bylo vyrazeno z Orange Features.
+Y_OK a originalni meta sloupce zustaly beze zmeny.
+Konvence a vyznam strojniho zaznamu vyzaduji odbornou kontrolu.

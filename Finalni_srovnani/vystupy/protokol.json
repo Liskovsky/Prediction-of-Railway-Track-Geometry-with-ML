@@ -1,0 +1,40 @@
+{
+  "typ": "Ex-post kontrolovane srovnani LOCO 3+1",
+  "rizikova_trida": "Y_OK=0",
+  "rozsah": "4 koleje z jedne stavby",
+  "varianty": {
+    "V1": 45,
+    "I": 59,
+    "V2": 63
+  },
+  "train_only": [
+    "medianova imputace",
+    "IsolationForest"
+  ],
+  "threshold": 0.5,
+  "seed": 42,
+  "RF": "n_estimators=200, max_features=min(10,p), min_samples_split=10, max_depth=None",
+  "GB": "n_estimators=200, learning_rate=0.05, max_depth=4, min_samples_split=5, subsample=0.8",
+  "IF": "n_estimators=150, contamination=auto",
+  "software": {
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.8.0"
+  },
+  "sha256": {
+    "Experiment_D/K1.tab": "4bd6722b1e11953f78baf1915ca3482ffa0fa8db56b24004c83678a62da1f6ee",
+    "Experiment_D/K2.tab": "adec318f384f18e98379e260e9878c04eff220ac59f8e5320b071ce0f0d0daf1",
+    "Experiment_D/K3.tab": "004db12d7d114a00992f31a462c7129d1c105a66ae3ddc4610f915b756f747ca",
+    "Experiment_D/K4.tab": "cf4164abf1718396f2a49937e4c6d360a00d904e323ce2c8345d0cf81b331d8d",
+    "Experiment_D/V2_export/K1_v2.tab": "aa2560fe9fc1a0c2ce34ff73011bb9b528d04558eaf5d19e4b7c04d85cf3c6fc",
+    "Experiment_D/V2_export/K2_v2.tab": "871fc3b26c4278b5048d35f29b289788dccaa7515006631125b20f561cf4bb49",
+    "Experiment_D/V2_export/K3_v2.tab": "74d5d0f52445946049af87466b7d8cf103f4ac8f97bf4a8317bef71153c1890b",
+    "Experiment_D/V2_export/K4_v2.tab": "e84ebd373abfef38996c54fb571494f517fbd4aeff5f5e33014e7326de1ab329",
+    "Experiment_D/Merched_Analyza_K1.xlsx": "84ce223a30e06def48ab214df07760e5c1ac28edbebe43ba19416f2911b01214",
+    "Experiment_D/Merched_Analyza_K2.xlsx": "765e0215a071e0fc3189cfa0f9f64011ac61eb705c62bc2cadda78542e9f4b96",
+    "Experiment_D/Merched_Analyza_K3.xlsx": "47a59d2cc5f7db0865b0d5a888b123146fac00744e4d79bf20c379c2153a679a",
+    "Experiment_D/Merched_Analyza_K4.xlsx": "82c20eaa9274d1fa83db6ca2fa346369ce63637011d3894127cb03261ceeb8e2",
+    "experiment_I_nahrada_rezidui_LOCO.py": "b38b7d81ae2095e89854849027f10bf5dc1880d3c994d33b8b458dd2a2252d6d"
+  },
+  "omezeni": "Jiz pouzite 4 koleje: nejde o nezavisle potvrzeni na nove stavbe."
+}
